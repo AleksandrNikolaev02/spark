@@ -1,0 +1,38 @@
+package com.senla.spark.controller;
+
+import com.senla.spark.model.Data;
+import com.senla.spark.service.SparkService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import scala.Tuple2;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/spark")
+public class SparkController {
+    private final SparkService sparkService;
+
+    public SparkController(SparkService sparkService) {
+        this.sparkService = sparkService;
+    }
+
+    @GetMapping("/get-count-records")
+    public ResponseEntity<Long> getCountRecords() {
+        return ResponseEntity.ok(sparkService.getCountRecords());
+    }
+
+    @GetMapping("/get-count-month")
+    public List<Tuple2<String, Long>> getCountByMonth() {
+        return sparkService.getCountByMonth();
+    }
+
+    @GetMapping("/get-records-by-month")
+    public List<String> getRecordsByMonth(@RequestParam("month") String month) {
+        return sparkService.getRecordsByMonth(month);
+    }
+}

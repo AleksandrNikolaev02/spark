@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: spark
+
+spark:
+  dataset-dir: data/customs_data.csv
